@@ -100,6 +100,9 @@ nav ul a:hover{background:var(--alt)}
 .pc .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 30px,var(--green) 30px 44px,var(--red) 44px 50px)}
 .pc .big{font:800 clamp(30px,3.6vw,40px)/1.05 Outfit,sans-serif;color:#f2bd45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .cap{font-size:15px;color:#d8d0c5;margin-top:4px}
+.shot{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--alt);border-bottom:1px solid var(--line)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .4s}
+.shot:hover img{transform:scale(1.03)}
 .pc .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .pc h3{font-size:23px;font-weight:700}
 .tools{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
@@ -114,13 +117,15 @@ nav ul a:hover{background:var(--alt)}
 .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
 .mlist a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}
 .mlist a:hover{border-color:var(--gold)}
+.mlist img{display:block;width:calc(100% + 32px);margin:-14px -16px 12px;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.mlist a{overflow:hidden}
 .mlist b{display:block;font-family:Outfit,sans-serif}
 .mlist span{font-size:14px;color:var(--mute)}
 </style>
 <section class="band" id="projects">
   <div class="wrap">
     <h2>Featured projects</h2>
-    <p class="lede">Each project starts with a business question and ends with a finding. Every card links to its own repository, which holds the data, the code and the full write-up.</p>
+    <p class="lede">Each project starts with a business question and ends with a finding. Click a screenshot to see it full size. Every card links to its own repository, which holds the data, the code and the full write-up.</p>
     <div class="grid" id="pgrid"></div>
     <div class="more">
       <h3>More projects</h3>
@@ -144,7 +149,7 @@ nav ul a:hover{background:var(--alt)}
 <section class="band" id="skills">
   <div class="wrap">
     <h2>Skills, and where I've used them</h2>
-    <p class="lede">I haven't rated myself in percentages. Each skill below links to the projects that show it in practice.</p>
+    <p class="lede">The tools I use most, and the projects where you can see each one in action.</p>
     <div class="skills">
       <div class="sk"><h3>Power BI</h3><p>Multi-page reports, DAX measures and KPIs, Power Query, data modelling, drill-through, slicers, and Power BI Service deployment with scheduled refresh.</p><p class="used"><b>Used in:</b> FIFA World Cup Analytics, Ghana Health Service Analytics, AI Jobs Market, Food Delivery</p></div>
       <div class="sk"><h3>SQL (MySQL)</h3><p>Relational design with primary and foreign keys, multi-table JOINs, CTEs, window functions (RANK, LAG), data loading and validation.</p><p class="used"><b>Used in:</b> Sales &amp; Financial SQL Analysis, FIFA World Cup Analytics, GhanaCart</p></div>
@@ -231,27 +236,27 @@ const P=[
   q:"Where is a Ghanaian drinks distributor winning or losing revenue, and is growth really falling?",
   d:"I cleaned 9,500 sales lines in Power Query: day/month date errors, 23 spellings of 12 sales reps' names, 61 duplicate rows and blank quantities, with every fix logged. I modelled 7 tables in Power Pivot and built a dashboard with CUBEVALUE KPI cards, slicers and a customer lookup tool.",
   f:"Revenue was 17.9M GHS at a 30.8% margin, with 98.5% of target met. Greater Accra and Ashanti bring in about 69% of revenue. Growth slowed from +29.8% in January 2026 to around −12% by mid-year.",
-  repo:"https://github.com/cyber-rachel/ghana-beverage-distribution-analysis"},
+  repo:"https://github.com/cyber-rachel/ghana-beverage-distribution-analysis",img:"https://raw.githubusercontent.com/cyber-rachel/ghana-beverage-distribution-analysis/HEAD/images/dashboard.png"},
  {t:"FIFA World Cup Analytics",big:"1930 – 2022",cap:"End-to-end BI pipeline with scheduled cloud refresh",tools:["Python","MySQL (Aiven Cloud)","Power BI","Power BI Service"],
   q:"What does 90+ years of World Cup history say about who wins, and who could win in 2026?",
   d:"I cleaned and validated the data in Python, loaded it into a normalised MySQL database on Aiven Cloud, and built a seven-page Power BI report. I deployed it to Power BI Service with scheduled refresh and published a companion website in HTML, CSS and JavaScript.",
   f:"I added predictive pages for the 2026 tournament, with simulated fixtures, championship probabilities and a team readiness index.",
-  repo:"https://github.com/cyber-rachel/fifa-world-cup-analytics"},
+  repo:"https://github.com/cyber-rachel/fifa-world-cup-analytics",img:"https://raw.githubusercontent.com/cyber-rachel/fifa-world-cup-analytics/HEAD/images/overview.png"},
  {t:"Ghana Health Service Analytics",big:"4-page report",cap:"Patient visits, revenue, insurance and operations",tools:["Power BI","Power Query","DAX"],
   q:"How are Ghana Health Service facilities performing on visits, cost, waiting times and insurance cover?",
   d:"I designed a four-page Power BI report with drill-through, slicers and cross-filtering, and wrote DAX measures for average cost per visit, average wait time and insurance coverage rate.",
   f:"Greater Accra led on visits and revenue, NHIS was the dominant insurer, and Surgery and Pharmacy drove the most activity.",
-  repo:"https://github.com/cyber-rachel/ghana-health-service-analytics"},
+  repo:"https://github.com/cyber-rachel/ghana-health-service-analytics",img:"https://raw.githubusercontent.com/cyber-rachel/ghana-health-service-analytics/HEAD/Images/overview.png"},
  {t:"Sales & Financial SQL Analysis",big:"$1.33B",cap:"Revenue analysed at a 29.63% profit margin",tools:["MySQL"],
   q:"How profitable is the business, and when did performance break?",
   d:"I designed a five-table relational database with primary and foreign keys, loaded 10,000 orders from CSV, and validated row counts, relationships and duplicates. Then I wrote analytical queries with multi-table JOINs, CTEs and window functions (RANK, LAG).",
   f:"Revenue came to $1.33B at a 29.63% profit margin. Year-over-year analysis flagged a 42.55% revenue drop in 2017.",
-  repo:"https://github.com/cyber-rachel/sales-financial-sql-analysis"}
+  repo:"https://github.com/cyber-rachel/sales-financial-sql-analysis",img:"https://raw.githubusercontent.com/cyber-rachel/sales-financial-sql-analysis/HEAD/images/yearly-revenue-analysis.png"}
 ];
-const M=[["Sales Analytics Excel Dashboard","Excel","sales-analytics-excel-dashboard"],["AI Jobs Market Analysis","Power BI · DAX","ai-job-market-analysis"],["Food Delivery Analytics","Power BI","food-delivery-analytics-report"],["Football Analytics Hub","Power BI · Python","football-analytics-hub"],["GhanaCart SQL Analysis","MySQL","ghana-cart-sql-analysis"]];
+const M=[["Sales Analytics Excel Dashboard","Excel","sales-analytics-excel-dashboard","images/dashboard.png"],["AI Jobs Market Analysis","Power BI · DAX","ai-job-market-analysis","Images/overview.png"],["Food Delivery Analytics","Power BI","food-delivery-analytics-report","Images/executive-overview.png"],["Football Analytics Hub","Power BI · Python","football-analytics-hub","images/executive-overview.png"],["GhanaCart SQL Analysis","MySQL","ghana-cart-sql-analysis","ghana-cart-database-schema.png"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('pgrid').innerHTML=P.map(p=>`<article class="pc"><div class="top"><div class="big">${esc(p.big)}</div><div class="cap">${esc(p.cap)}</div></div><div class="body"><h3>${esc(p.t)}</h3><ul class="tools">${p.tools.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><dl><div><dt>Question</dt><dd>${esc(p.q)}</dd></div><div><dt>What I did</dt><dd>${esc(p.d)}</dd></div><div><dt>Finding</dt><dd>${esc(p.f)}</dd></div></dl><div class="links"><a href="${p.repo}" target="_blank" rel="noopener">View repository →</a></div></div></article>`).join('');
-document.getElementById('mlist').innerHTML=M.map(([n,t,r])=>`<li><a href="https://github.com/cyber-rachel/${r}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join('');
+document.getElementById('pgrid').innerHTML=P.map(p=>`<article class="pc"><div class="top"><div class="big">${esc(p.big)}</div><div class="cap">${esc(p.cap)}</div></div><a class="shot" href="${p.img}" target="_blank" rel="noopener" aria-label="Open full-size screenshot of ${esc(p.t)}"><img src="${p.img}" alt="Screenshot of the ${esc(p.t)} dashboard" loading="lazy" onerror="this.parentNode.remove()"></a><div class="body"><h3>${esc(p.t)}</h3><ul class="tools">${p.tools.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><dl><div><dt>Question</dt><dd>${esc(p.q)}</dd></div><div><dt>What I did</dt><dd>${esc(p.d)}</dd></div><div><dt>Finding</dt><dd>${esc(p.f)}</dd></div></dl><div class="links"><a href="${p.repo}" target="_blank" rel="noopener">View repository →</a></div></div></article>`).join('');
+document.getElementById('mlist').innerHTML=M.map(([n,t,r,i])=>`<li><a href="https://github.com/cyber-rachel/${r}" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cyber-rachel/${r}/HEAD/${i}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join('');
 const mb=document.getElementById('menuBtn'),nl=document.getElementById('navList');
 mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
