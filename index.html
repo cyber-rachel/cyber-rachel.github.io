@@ -79,7 +79,7 @@ nav ul a:hover{background:var(--alt)}
       <ul class="meta">
         <li>Kumasi, Ghana</li>
         <li>Open to remote and on-site roles</li>
-        <li>14 portfolio projects</li>
+        <li>17 portfolio projects</li>
       </ul>
       <div class="ctas">
         <a class="btn solid" href="#projects">View my work</a>
@@ -130,7 +130,7 @@ nav ul a:hover{background:var(--alt)}
     <div class="more">
       <h3>More projects</h3>
       <ul class="mlist" id="mlist"></ul>
-      <p style="margin-top:18px"><a class="btn" href="https://github.com/cyber-rachel" target="_blank" rel="noopener">See all 14 projects on GitHub</a></p>
+      <p style="margin-top:18px"><a class="btn" href="https://github.com/cyber-rachel" target="_blank" rel="noopener">See all 17 projects on GitHub</a></p>
     </div>
   </div>
 </section>
@@ -151,10 +151,10 @@ nav ul a:hover{background:var(--alt)}
     <h2>Skills, and where I've used them</h2>
     <p class="lede">The tools I use most, and the projects where you can see each one in action.</p>
     <div class="skills">
-      <div class="sk"><h3>Power BI</h3><p>Multi-page reports, DAX measures and KPIs, Power Query, data modelling, drill-through, slicers, and Power BI Service deployment with scheduled refresh.</p><p class="used"><b>Used in:</b> FIFA World Cup Analytics, Ghana Health Service Analytics, AI Jobs Market, Food Delivery</p></div>
+      <div class="sk"><h3>Power BI</h3><p>Multi-page reports, DAX measures and KPIs, Power Query, data modelling, drill-through, slicers, and Power BI Service deployment with scheduled refresh.</p><p class="used"><b>Used in:</b> FIFA World Cup, Ghana Health Service, HR Analytics, E-Commerce Sales, Financial Analytics, AI Jobs Market, Food Delivery</p></div>
       <div class="sk"><h3>SQL (MySQL)</h3><p>Relational design with primary and foreign keys, multi-table JOINs, CTEs, window functions (RANK, LAG), data loading and validation.</p><p class="used"><b>Used in:</b> Sales &amp; Financial SQL Analysis, FIFA World Cup Analytics, GhanaCart</p></div>
-      <div class="sk"><h3>Excel</h3><p>Power Query, Power Pivot and DAX, PivotTables and PivotCharts, CUBEVALUE, XLOOKUP, INDEX/MATCH, SUMIFS and MAXIFS, and dynamic arrays (FILTER, UNIQUE, SORTBY, LET).</p><p class="used"><b>Used in:</b> Ghana Beverage Distribution, Sales Analytics Dashboard</p></div>
-      <div class="sk"><h3>Python</h3><p>pandas, NumPy and Matplotlib for cleaning, exploratory analysis, statistics and visualisation.</p><p class="used"><b>Used in:</b> FIFA World Cup Analytics, Football Analytics Hub</p></div>
+      <div class="sk"><h3>Excel</h3><p>Power Query, Power Pivot and DAX, PivotTables and PivotCharts, CUBEVALUE, XLOOKUP, INDEX/MATCH, SUMIFS and MAXIFS, and dynamic arrays (FILTER, UNIQUE, SORTBY, LET).</p><p class="used"><b>Used in:</b> Ghana Beverage Distribution, Sales Analytics, Marketing Campaign, Car Sales Commission, FC Barcelona Performance</p></div>
+      <div class="sk"><h3>Python</h3><p>pandas, NumPy and Matplotlib for cleaning, exploratory analysis, statistics and visualisation.</p><p class="used"><b>Used in:</b> FIFA World Cup, African Household Socioeconomic Analysis, Restaurant Order Analysis, Football Analytics Hub</p></div>
     </div>
     <div class="learn"><b>Currently learning:</b><span>DHIS2 Fundamentals (DHIS2 Online Academy), then preparing for Microsoft PL-300 (Power BI Data Analyst).</span></div>
   </div>
@@ -253,7 +253,21 @@ const P=[
   f:"Revenue came to $1.33B at a 29.63% profit margin. Year-over-year analysis flagged a 42.55% revenue drop in 2017.",
   repo:"https://github.com/cyber-rachel/sales-financial-sql-analysis",img:"https://raw.githubusercontent.com/cyber-rachel/sales-financial-sql-analysis/HEAD/images/yearly-revenue-analysis.png"}
 ];
-const M=[["Sales Analytics Excel Dashboard","Excel","sales-analytics-excel-dashboard","images/dashboard.png"],["AI Jobs Market Analysis","Power BI · DAX","ai-job-market-analysis","Images/overview.png"],["Food Delivery Analytics","Power BI","food-delivery-analytics-report","Images/executive-overview.png"],["Football Analytics Hub","Power BI · Python","football-analytics-hub","images/executive-overview.png"],["GhanaCart SQL Analysis","MySQL","ghana-cart-sql-analysis","ghana-cart-database-schema.png"]];
+const M=[
+ ["HR Analytics Dashboard","Power BI","HR-Analytics-Power-BI","images/hr_dashboard_overview.png"],
+ ["E-Commerce Sales Dashboard","Power BI","E-Commerce-Sales-Dashboard","images/dashboard_overview.png"],
+ ["Financial Analytics Dashboard","Power BI","Financial-Analytics-Dashboard","images/dashboard_overview.png"],
+ ["AI Jobs Market Analysis","Power BI · DAX","ai-job-market-analysis","Images/overview.png"],
+ ["Food Delivery Analytics","Power BI","food-delivery-analytics-report","Images/executive-overview.png"],
+ ["Football Analytics Hub","Power BI · Python","football-analytics-hub","images/executive-overview.png"],
+ ["African Household Socioeconomic Analysis","Python · Jupyter","african-household-socioeconomic-analysis","images/income_by_country.png"],
+ ["Restaurant Order Analysis","Python · Jupyter","restaurant-order-analysis","images/monthly_revenue_trend.png"],
+ ["Sales Analytics Excel Dashboard","Excel","sales-analytics-excel-dashboard","images/dashboard.png"],
+ ["Marketing Campaign Analysis","Excel","marketing-campaign-analysis","images/dashboard.png"],
+ ["Car Sales Commission Analytics","Excel","car-sales-commission-analytics","car_sales_dashboard.png"],
+ ["FC Barcelona Performance Analytics","Excel","fc-barcelona-performance-analytics","dashboard.png"],
+ ["GhanaCart SQL Analysis","MySQL","ghana-cart-sql-analysis","ghana-cart-database-schema.png"]
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('pgrid').innerHTML=P.map(p=>`<article class="pc"><div class="top"><div class="big">${esc(p.big)}</div><div class="cap">${esc(p.cap)}</div></div><a class="shot" href="${p.img}" target="_blank" rel="noopener" aria-label="Open full-size screenshot of ${esc(p.t)}"><img src="${p.img}" alt="Screenshot of the ${esc(p.t)} dashboard" loading="lazy" onerror="this.parentNode.remove()"></a><div class="body"><h3>${esc(p.t)}</h3><ul class="tools">${p.tools.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><dl><div><dt>Question</dt><dd>${esc(p.q)}</dd></div><div><dt>What I did</dt><dd>${esc(p.d)}</dd></div><div><dt>Finding</dt><dd>${esc(p.f)}</dd></div></dl><div class="links"><a href="${p.repo}" target="_blank" rel="noopener">View repository →</a></div></div></article>`).join('');
 document.getElementById('mlist').innerHTML=M.map(([n,t,r,i])=>`<li><a href="https://github.com/cyber-rachel/${r}" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cyber-rachel/${r}/HEAD/${i}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join('');
