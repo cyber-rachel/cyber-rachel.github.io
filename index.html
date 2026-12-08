@@ -152,7 +152,8 @@ nav ul a:hover{background:var(--alt)}
 .more{margin-top:40px}
 .more h3{font-size:22px}
 .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
-.mlist li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mlist a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}
+.mlist a:hover{border-color:var(--gold)}
 .mlist b{display:block;font-family:Outfit,sans-serif}
 .mlist span{font-size:14px;color:var(--mute)}
 </style>
@@ -287,10 +288,10 @@ const P=[
   f:"Revenue came to $1.33B at a 29.63% profit margin. Year-over-year analysis flagged a 42.55% revenue drop in 2017.",
   repo:"https://github.com/cyber-rachel/sales-financial-sql-analysis"}
 ];
-const M=[["Sales Analytics Excel Dashboard","Excel"],["AI Jobs Market Analysis","Power BI · DAX"],["Food Delivery Analytics","Power BI"],["Football Analytics Hub","Power BI · Python"],["GhanaCart SQL Analysis","MySQL"]];
+const M=[["Sales Analytics Excel Dashboard","Excel","sales-analytics-excel-dashboard"],["AI Jobs Market Analysis","Power BI · DAX","ai-job-market-analysis"],["Food Delivery Analytics","Power BI","food-delivery-analytics-report"],["Football Analytics Hub","Power BI · Python","football-analytics-hub"],["GhanaCart SQL Analysis","MySQL","ghana-cart-sql-analysis"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('pgrid').innerHTML=P.map(p=>`<article class="pc"><div class="top"><div class="big">${esc(p.big)}</div><div class="cap">${esc(p.cap)}</div></div><div class="body"><h3>${esc(p.t)}</h3><ul class="tools">${p.tools.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><dl><div><dt>Question</dt><dd>${esc(p.q)}</dd></div><div><dt>What I did</dt><dd>${esc(p.d)}</dd></div><div><dt>Finding</dt><dd>${esc(p.f)}</dd></div></dl><div class="links"><a href="${p.repo}" target="_blank" rel="noopener">View repository →</a></div></div></article>`).join('');
-document.getElementById('mlist').innerHTML=M.map(([n,t])=>`<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
+document.getElementById('mlist').innerHTML=M.map(([n,t,r])=>`<li><a href="https://github.com/cyber-rachel/${r}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join('');
 const mb=document.getElementById('menuBtn'),nl=document.getElementById('navList');
 mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
