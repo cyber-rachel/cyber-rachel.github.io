@@ -93,12 +93,12 @@ nav ul a:hover{background:var(--alt)}
 
 <style>
 #projects{background:var(--alt)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr;max-width:640px}}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .pc .top{background:#1d1915;color:#fff;padding:22px 24px 20px;position:relative}
 .pc .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 30px,var(--green) 30px 44px,var(--red) 44px 50px)}
-.pc .big{font:800 clamp(30px,3.6vw,40px)/1.05 Outfit,sans-serif;color:#f2bd45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .big{font:800 clamp(28px,2.6vw,34px)/1.05 Outfit,sans-serif;color:#f2bd45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .cap{font-size:15px;color:#d8d0c5;margin-top:4px}
 .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--alt);border-bottom:1px solid var(--line)}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .4s}
@@ -114,7 +114,7 @@ nav ul a:hover{background:var(--alt)}
 .pc .links a{font-weight:600;color:var(--gold-ink);text-underline-offset:3px}
 .more{margin-top:40px}
 .more h3{font-size:22px}
-.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
 .mlist a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}
 .mlist a:hover{border-color:var(--gold)}
 .mlist img{display:block;width:calc(100% + 32px);margin:-14px -16px 12px;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
@@ -240,33 +240,29 @@ footer a{color:#f2bd45}
 <script>
 {
 const P=[
+ {t:"FIFA World Cup Analytics",big:"1930 – 2022",cap:"End-to-end BI pipeline with scheduled cloud refresh",tools:["Python","MySQL (Aiven Cloud)","Power BI","Power BI Service"],
+  q:"What does 90+ years of World Cup history say about who wins, and who could win in 2026?",
+  d:"I cleaned and validated the data in Python, loaded it into a normalised MySQL database on Aiven Cloud, and built a seven-page Power BI report. I deployed it to Power BI Service with scheduled refresh and published a companion website in HTML, CSS and JavaScript.",
+  f:"I added predictive pages for the 2026 tournament, with simulated fixtures, championship probabilities and a team readiness index.",
+  repo:"https://github.com/cyber-rachel/fifa-world-cup-analytics",img:"https://raw.githubusercontent.com/cyber-rachel/fifa-world-cup-analytics/HEAD/images/homepage.png"},
  {t:"Ghana Beverage Distribution Analysis",big:"−52.7% → −1.5%",cap:"A misleading YoY figure, corrected with a like-for-like DAX measure",tools:["Excel","Power Query","Power Pivot","DAX"],
   q:"Where is a Ghanaian drinks distributor winning or losing revenue, and is growth really falling?",
   d:"I cleaned 9,500 sales lines in Power Query: day/month date errors, 23 spellings of 12 sales reps' names, 61 duplicate rows and blank quantities, with every fix logged. I modelled 7 tables in Power Pivot and built a dashboard with CUBEVALUE KPI cards, slicers and a customer lookup tool.",
   f:"Revenue was 17.9M GHS at a 30.8% margin, with 98.5% of target met. Greater Accra and Ashanti bring in about 69% of revenue. Growth slowed from +29.8% in January 2026 to around −12% by mid-year.",
   repo:"https://github.com/cyber-rachel/ghana-beverage-distribution-analysis",img:"https://raw.githubusercontent.com/cyber-rachel/ghana-beverage-distribution-analysis/HEAD/images/dashboard.png"},
- {t:"FIFA World Cup Analytics",big:"1930 – 2022",cap:"End-to-end BI pipeline with scheduled cloud refresh",tools:["Python","MySQL (Aiven Cloud)","Power BI","Power BI Service"],
-  q:"What does 90+ years of World Cup history say about who wins, and who could win in 2026?",
-  d:"I cleaned and validated the data in Python, loaded it into a normalised MySQL database on Aiven Cloud, and built a seven-page Power BI report. I deployed it to Power BI Service with scheduled refresh and published a companion website in HTML, CSS and JavaScript.",
-  f:"I added predictive pages for the 2026 tournament, with simulated fixtures, championship probabilities and a team readiness index.",
-  repo:"https://github.com/cyber-rachel/fifa-world-cup-analytics",img:"https://raw.githubusercontent.com/cyber-rachel/fifa-world-cup-analytics/HEAD/images/overview.png"},
- {t:"Ghana Health Service Analytics",big:"4-page report",cap:"Patient visits, revenue, insurance and operations",tools:["Power BI","Power Query","DAX"],
-  q:"How are Ghana Health Service facilities performing on visits, cost, waiting times and insurance cover?",
-  d:"I designed a four-page Power BI report with drill-through, slicers and cross-filtering, and wrote DAX measures for average cost per visit, average wait time and insurance coverage rate.",
-  f:"Greater Accra led on visits and revenue, NHIS was the dominant insurer, and Surgery and Pharmacy drove the most activity.",
-  repo:"https://github.com/cyber-rachel/ghana-health-service-analytics",img:"https://raw.githubusercontent.com/cyber-rachel/ghana-health-service-analytics/HEAD/Images/overview.png"},
- {t:"Sales & Financial SQL Analysis",big:"$1.33B",cap:"Revenue analysed at a 29.63% profit margin",tools:["MySQL"],
-  q:"How profitable is the business, and when did performance break?",
-  d:"I designed a five-table relational database with primary and foreign keys, loaded 10,000 orders from CSV, and validated row counts, relationships and duplicates. Then I wrote analytical queries with multi-table JOINs, CTEs and window functions (RANK, LAG).",
-  f:"Revenue came to $1.33B at a 29.63% profit margin. Year-over-year analysis flagged a 42.55% revenue drop in 2017.",
-  repo:"https://github.com/cyber-rachel/sales-financial-sql-analysis",img:"https://raw.githubusercontent.com/cyber-rachel/sales-financial-sql-analysis/HEAD/images/yearly-revenue-analysis.png"}
+ {t:"Sales Analytics Excel Dashboard",big:"$1.44M",cap:"Revenue across 500 orders in 2026, with the data checked first",tools:["Excel","PivotTables","PivotCharts","Excel Tables"],
+  q:"How did revenue, profit and orders perform through 2026, and can the source data be trusted?",
+  d:"I structured 500 order records as Excel Tables with calculated sales and profit columns, then built PivotTables, PivotCharts and a KPI dashboard covering revenue, profit, regions, top products and monthly orders.",
+  f:"Revenue was $1.44M with $475.9K profit (about a 33% margin) and an average order of $2,887. Validation showed customer IDs linked to several names and categories that didn't match products, so I analysed by product name instead.",
+  repo:"https://github.com/cyber-rachel/sales-analytics-excel-dashboard",img:"https://raw.githubusercontent.com/cyber-rachel/sales-analytics-excel-dashboard/HEAD/images/dashboard.png"}
 ];
 const M=[
  ["E-Commerce Sales Dashboard","Power BI","E-Commerce-Sales-Dashboard","images/dashboard_overview.png"],
  ["Food Delivery Analytics","Power BI","food-delivery-analytics-report","Images/homepage.png"],
  ["Football Analytics Hub","Power BI · Python","football-analytics-hub","images/homepage.png"],
- ["Sales Analytics Excel Dashboard","Excel","sales-analytics-excel-dashboard","images/dashboard.png"],
  ["FC Barcelona Performance Analytics","Excel","fc-barcelona-performance-analytics","dashboard.png"],
+ ["Ghana Health Service Analytics","Power BI · DAX","ghana-health-service-analytics"],
+ ["Sales & Financial SQL Analysis","MySQL","sales-financial-sql-analysis"],
  ["HR Analytics Dashboard","Power BI","HR-Analytics-Power-BI"],
  ["Financial Analytics Dashboard","Power BI","Financial-Analytics-Dashboard"],
  ["AI Jobs Market Analysis","Power BI · DAX","ai-job-market-analysis"],
