@@ -114,12 +114,18 @@ nav ul a:hover{background:var(--alt)}
 .pc .links a{font-weight:600;color:var(--gold-ink);text-underline-offset:3px}
 .more{margin-top:40px}
 .more h3{font-size:22px}
-.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
 .mlist a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}
 .mlist a:hover{border-color:var(--gold)}
 .mlist img{display:block;width:calc(100% + 32px);margin:-14px -16px 12px;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
 .mlist a{overflow:hidden}
 .mlist b{display:block;font-family:Outfit,sans-serif}
+.also{font-size:18px!important;margin-top:30px}
+.mini{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 32px}
+.mini a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.mini a:hover b{color:var(--gold-ink)}
+.mini b{font:600 16px Outfit,sans-serif}
+.mini span{font-size:14px;color:var(--mute);white-space:nowrap}
 .mlist span{font-size:14px;color:var(--mute)}
 </style>
 <section class="band" id="projects">
@@ -130,6 +136,8 @@ nav ul a:hover{background:var(--alt)}
     <div class="more">
       <h3>More projects</h3>
       <ul class="mlist" id="mlist"></ul>
+      <h3 class="also">Also on GitHub</h3>
+      <ul class="mini" id="mini"></ul>
       <p style="margin-top:18px"><a class="btn" href="https://github.com/cyber-rachel" target="_blank" rel="noopener">See all 17 projects on GitHub</a></p>
     </div>
   </div>
@@ -254,23 +262,25 @@ const P=[
   repo:"https://github.com/cyber-rachel/sales-financial-sql-analysis",img:"https://raw.githubusercontent.com/cyber-rachel/sales-financial-sql-analysis/HEAD/images/yearly-revenue-analysis.png"}
 ];
 const M=[
- ["HR Analytics Dashboard","Power BI","HR-Analytics-Power-BI","images/hr_dashboard_overview.png"],
  ["E-Commerce Sales Dashboard","Power BI","E-Commerce-Sales-Dashboard","images/dashboard_overview.png"],
- ["Financial Analytics Dashboard","Power BI","Financial-Analytics-Dashboard","images/dashboard_overview.png"],
- ["AI Jobs Market Analysis","Power BI · DAX","ai-job-market-analysis","Images/overview.png"],
- ["Food Delivery Analytics","Power BI","food-delivery-analytics-report","Images/executive-overview.png"],
- ["Football Analytics Hub","Power BI · Python","football-analytics-hub","images/executive-overview.png"],
- ["African Household Socioeconomic Analysis","Python · Jupyter","african-household-socioeconomic-analysis","images/income_by_country.png"],
- ["Restaurant Order Analysis","Python · Jupyter","restaurant-order-analysis","images/monthly_revenue_trend.png"],
+ ["Food Delivery Analytics","Power BI","food-delivery-analytics-report","Images/homepage.png"],
+ ["Football Analytics Hub","Power BI · Python","football-analytics-hub","images/homepage.png"],
  ["Sales Analytics Excel Dashboard","Excel","sales-analytics-excel-dashboard","images/dashboard.png"],
- ["Marketing Campaign Analysis","Excel","marketing-campaign-analysis","images/dashboard.png"],
- ["Car Sales Commission Analytics","Excel","car-sales-commission-analytics","car_sales_dashboard.png"],
  ["FC Barcelona Performance Analytics","Excel","fc-barcelona-performance-analytics","dashboard.png"],
- ["GhanaCart SQL Analysis","MySQL","ghana-cart-sql-analysis","ghana-cart-database-schema.png"]
+ ["HR Analytics Dashboard","Power BI","HR-Analytics-Power-BI"],
+ ["Financial Analytics Dashboard","Power BI","Financial-Analytics-Dashboard"],
+ ["AI Jobs Market Analysis","Power BI · DAX","ai-job-market-analysis"],
+ ["African Household Socioeconomic Analysis","Python","african-household-socioeconomic-analysis"],
+ ["Restaurant Order Analysis","Python","restaurant-order-analysis"],
+ ["Marketing Campaign Analysis","Excel","marketing-campaign-analysis"],
+ ["Car Sales Commission Analytics","Excel","car-sales-commission-analytics"],
+ ["GhanaCart SQL Analysis","MySQL","ghana-cart-sql-analysis"]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('pgrid').innerHTML=P.map(p=>`<article class="pc"><div class="top"><div class="big">${esc(p.big)}</div><div class="cap">${esc(p.cap)}</div></div><a class="shot" href="${p.img}" target="_blank" rel="noopener" aria-label="Open full-size screenshot of ${esc(p.t)}"><img src="${p.img}" alt="Screenshot of the ${esc(p.t)} dashboard" loading="lazy" onerror="this.parentNode.remove()"></a><div class="body"><h3>${esc(p.t)}</h3><ul class="tools">${p.tools.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><dl><div><dt>Question</dt><dd>${esc(p.q)}</dd></div><div><dt>What I did</dt><dd>${esc(p.d)}</dd></div><div><dt>Finding</dt><dd>${esc(p.f)}</dd></div></dl><div class="links"><a href="${p.repo}" target="_blank" rel="noopener">View repository →</a></div></div></article>`).join('');
-document.getElementById('mlist').innerHTML=M.map(([n,t,r,i])=>`<li><a href="https://github.com/cyber-rachel/${r}" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cyber-rachel/${r}/HEAD/${i}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join('');
+const GH='https://github.com/cyber-rachel/',RAW='https://raw.githubusercontent.com/cyber-rachel/';
+document.getElementById('mlist').innerHTML=M.filter(m=>m[3]).map(([n,t,r,i])=>`<li><a href="${GH}${r}" target="_blank" rel="noopener"><img src="${RAW}${r}/HEAD/${i}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join('');
+document.getElementById('mini').innerHTML=M.filter(m=>!m[3]).map(([n,t,r])=>`<li><a href="${GH}${r}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(t)}</span></a></li>`).join('');
 const mb=document.getElementById('menuBtn'),nl=document.getElementById('navList');
 mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
