@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, warm, professional; a hiring manager should get it in 10 seconds.
-   IDEA: a kente weave, where every thread is a dataset; the strip ties sections together.
+   IDEA: a thin gold, green and red band, a quiet nod to Ghana, ties the sections together.
    PICTURE: her portrait, filling a rounded frame.
    COLOUR and TYPE: white ground, deep ink, kente gold lead, green support, red accent; Outfit + Source Sans 3.
    LAYOUT: sticky nav, hero, featured case studies, more projects, skills, experience, credentials, contact. */
@@ -25,7 +25,7 @@ a{color:inherit}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .lede{color:var(--mute);max-width:62ch;margin:12px 0 0}
-.kente{height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 46px,#1d1915 46px 52px,var(--green) 52px 82px,var(--gold) 82px 104px,var(--red) 104px 116px,#1d1915 116px 120px)}
+.kente{height:4px;background:linear-gradient(90deg,var(--gold) 0 62%,var(--green) 62% 86%,var(--red) 86%)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 16px Outfit,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:none;color:var(--ink)}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -96,7 +96,7 @@ nav ul a:hover{background:var(--alt)}
 @media(max-width:1000px){.grid{grid-template-columns:1fr;max-width:640px}}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .pc .top{background:#1d1915;color:#fff;padding:22px 24px 20px;position:relative}
-.pc .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 30px,var(--green) 30px 44px,var(--red) 44px 50px)}
+.pc .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold) 0 62%,var(--green) 62% 86%,var(--red) 86%)}
 .pc .big{font:800 clamp(28px,2.6vw,34px)/1.05 Outfit,sans-serif;color:#f2bd45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .cap{font-size:15px;color:#d8d0c5;margin-top:4px}
 .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--alt);border-bottom:1px solid var(--line)}
