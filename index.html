@@ -127,18 +127,30 @@ nav ul a:hover{background:var(--alt)}
 .mini b{font:600 16px Outfit,sans-serif}
 .mini span{font-size:14px;color:var(--mute);white-space:nowrap}
 .mlist span{font-size:14px;color:var(--mute)}
+.more-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+.more-toggle{display:none}
+/* Phones: show only the featured projects; the rest open with a button or on GitHub */
+@media(max-width:760px){
+.more{margin-top:28px}
+.more:not(.open) .extra{display:none}
+.more-toggle{display:inline-flex}
+.more-actions{margin-top:0}
+.more.open .more-actions{margin-top:18px}
+}
 </style>
 <section class="band" id="projects">
   <div class="wrap">
     <h2>Featured projects</h2>
     <p class="lede">Each project starts with a business question and ends with a finding. Click a screenshot to see it full size. Every card links to its own repository, which holds the data, the code and the full write-up.</p>
     <div class="grid" id="pgrid"></div>
-    <div class="more">
-      <h3>More projects</h3>
-      <ul class="mlist" id="mlist"></ul>
-      <h3 class="also">Also on GitHub</h3>
-      <ul class="mini" id="mini"></ul>
-      <p style="margin-top:18px"><a class="btn" href="https://github.com/cyber-rachel" target="_blank" rel="noopener">Explore more projects on GitHub</a></p>
+    <div class="more" id="more">
+      <div class="extra" id="extra">
+        <h3>More projects</h3>
+        <ul class="mlist" id="mlist"></ul>
+        <h3 class="also">Also on GitHub</h3>
+        <ul class="mini" id="mini"></ul>
+      </div>
+      <p class="more-actions"><button class="btn more-toggle" id="moreBtn" type="button" aria-expanded="false" aria-controls="extra">See more projects</button><a class="btn" href="https://github.com/cyber-rachel" target="_blank" rel="noopener">Explore more projects on GitHub</a></p>
     </div>
   </div>
 </section>
@@ -282,6 +294,8 @@ document.getElementById('mini').innerHTML=M.filter(m=>!m[3]).map(([n,t,r])=>`<li
 const mb=document.getElementById('menuBtn'),nl=document.getElementById('navList');
 mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+const mo=document.getElementById('more'),mbt=document.getElementById('moreBtn');
+mbt.addEventListener('click',()=>{const o=mo.classList.toggle('open');mbt.setAttribute('aria-expanded',o);mbt.textContent=o?'Show fewer projects':'See more projects';if(!o)document.getElementById('projects').scrollIntoView({behavior:'smooth',block:'start'})});
 const cb=document.getElementById('copyBtn'),cm=document.getElementById('copyMsg');
 cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('gyamfirachelkonadu08@gmail.com');cm.textContent='Copied'}catch(e){cm.textContent='Select the address above to copy it'}setTimeout(()=>cm.textContent='',2500)});
 }
