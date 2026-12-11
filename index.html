@@ -254,6 +254,11 @@ footer a{color:#f2bd45}
 <script>
 {
 const P=[
+ {t:"BizGrow Product Analytics",big:"37%",cap:"Of users who enrol finish a course: the biggest leak in the funnel",tools:["MySQL","Power BI","DAX"],
+  q:"Where do users of a learning app for entrepreneurs drop out, who comes back, and can the tracking data be trusted?",
+  d:"I loaded 56,500 raw app events into MySQL and ran 9 data quality checks, plus a daily monitor that compares each day with its 7-day average. I removed 2,270 bad events and 35 test accounts, then built a four-page Power BI report: funnel, cohort retention, feature adoption and data quality. The data is synthetic.",
+  f:"An onboarding redesign lifted profile completion from 52.5% to 70.7%. Referral users stay twice as long as paid-ads users (25.1% vs 11.9% week-4 retention). The monitor caught a three-day Android tracking outage that would have looked like lost users.",
+  repo:"https://github.com/cyber-rachel/bizgrow-product-analytics",img:"https://raw.githubusercontent.com/cyber-rachel/bizgrow-product-analytics/HEAD/images/overview.png"},
  {t:"FIFA World Cup Analytics",big:"1930 – 2022",cap:"End-to-end BI pipeline with scheduled cloud refresh",tools:["Python","MySQL (Aiven Cloud)","Power BI","Power BI Service"],
   q:"What does 90+ years of World Cup history say about who wins, and who could win in 2026?",
   d:"I cleaned and validated the data in Python, loaded it into a normalised MySQL database on Aiven Cloud, and built a seven-page Power BI report. I deployed it to Power BI Service with scheduled refresh and published a companion website in HTML, CSS and JavaScript.",
@@ -263,15 +268,11 @@ const P=[
   q:"Where is a Ghanaian drinks distributor winning or losing revenue, and is growth really falling?",
   d:"I cleaned 9,500 sales lines in Power Query: day/month date errors, 23 spellings of 12 sales reps' names, 61 duplicate rows and blank quantities, with every fix logged. I modelled 7 tables in Power Pivot and built a dashboard with CUBEVALUE KPI cards, slicers and a customer lookup tool.",
   f:"Revenue was 17.9M GHS at a 30.8% margin, with 98.5% of target met. Greater Accra and Ashanti bring in about 69% of revenue. Growth slowed from +29.8% in January 2026 to around −12% by mid-year.",
-  repo:"https://github.com/cyber-rachel/ghana-beverage-distribution-analysis",img:"https://raw.githubusercontent.com/cyber-rachel/ghana-beverage-distribution-analysis/HEAD/images/dashboard.png"},
- {t:"Sales Analytics Excel Dashboard",big:"$1.44M",cap:"Revenue across 500 orders in 2026, with the data checked first",tools:["Excel","PivotTables","PivotCharts","Excel Tables"],
-  q:"How did revenue, profit and orders perform through 2026, and can the source data be trusted?",
-  d:"I structured 500 order records as Excel Tables with calculated sales and profit columns, then built PivotTables, PivotCharts and a KPI dashboard covering revenue, profit, regions, top products and monthly orders.",
-  f:"Revenue was $1.44M with $475.9K profit (about a 33% margin) and an average order of $2,887. Validation showed customer IDs linked to several names and categories that didn't match products, so I analysed by product name instead.",
-  repo:"https://github.com/cyber-rachel/sales-analytics-excel-dashboard",img:"https://raw.githubusercontent.com/cyber-rachel/sales-analytics-excel-dashboard/HEAD/images/dashboard.png"}
+  repo:"https://github.com/cyber-rachel/ghana-beverage-distribution-analysis",img:"https://raw.githubusercontent.com/cyber-rachel/ghana-beverage-distribution-analysis/HEAD/images/dashboard.png"}
 ];
 const M=[
  ["E-Commerce Sales Dashboard","Power BI","E-Commerce-Sales-Dashboard","images/dashboard_overview.png"],
+ ["Sales Analytics Excel Dashboard","Excel","sales-analytics-excel-dashboard","images/dashboard.png"],
  ["Food Delivery Analytics","Power BI","food-delivery-analytics-report","Images/homepage.png"],
  ["Football Analytics Hub","Power BI · Python","football-analytics-hub","images/homepage.png"],
  ["FC Barcelona Performance Analytics","Excel","fc-barcelona-performance-analytics","dashboard.png"],
